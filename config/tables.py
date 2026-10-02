@@ -154,6 +154,9 @@ PASTA_MANUAL_PARA_TABELA = {
     "AgenciaUtm": "AgenciaUtm",
     # Kits de pneus da marca B (24/09). Tabela nova, nome da pasta.
     "kit_marca_b": "kit_marca_b",
+    # Inteligencia de importacao por NCM (relatório de comex, 02/10). O preparar.py junta
+    # os .xlsx mensais da pasta num CSV só antes de chegar aqui.
+    "comex_ncm": "comex_ncm",
 }
 
 
