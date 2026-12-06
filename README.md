@@ -13,7 +13,7 @@ trocou o cabeçalho técnico por português, removeu uma coluna, alternou entre
 UTF-8 e UTF-16 e mudou o separador de `;` para vírgula. Esse repositório é o
 pipeline que aprendeu a sobreviver a isso.
 
-Python · pandas · MySQL · pytest · 159 testes sem banco e sem rede
+Python · pandas · MySQL · pytest · 257 testes sem banco e sem rede
 
 ## As três falhas que motivaram a refatoração
 
@@ -226,7 +226,7 @@ pipelines/
   upload.py              CSVs -> MySQL
   faturamento_full.py    tabela analítica (JOIN no banco)
   sku_custo.py           carga incremental por hash
-tests/                   159 testes, sem banco e sem rede
+tests/                   257 testes, sem banco e sem rede
 ```
 
 ## O que mudou na refatoração
@@ -240,11 +240,11 @@ tests/                   159 testes, sem banco e sem rede
 | `except Exception: pass` | erro com causa e sugestão |
 | porta 8080 em 2 arquivos, 3306 em outros 2 | 3306 em todos |
 | `.gitignore` com `*.txt` engolindo `requirements.txt` | corrigido |
-| 0 testes | 159 testes |
+| 0 testes | 159 testes na refatoração, 257 hoje |
 
 ## Verificação
 
-- 159 testes passam, sem banco e sem rede
+- 159 testes passavam na refatoração, sem banco e sem rede
 - **Teste de regressão real**: revertendo a correção 1, dois testes falham;
   restaurando, todos passam. Os testes checam comportamento, não passam por
   acidente
