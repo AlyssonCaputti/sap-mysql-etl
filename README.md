@@ -3,11 +3,10 @@
 ETL que sincroniza vendas do SAP para o MySQL que alimenta os dashboards e o
 Forecast.
 
-Este repositório mostra o ETL na fase em que ele rodava em Tarefas Agendadas
-do Windows, chamado pelos scripts `.ps1`: de 5 em 5 minutos, de hora em hora e
-diariamente. Depois a orquestração migrou para o Airflow, num servidor Linux,
-com cadências de 5 min, 30 min e diária às 10:10. Essa versão com Airflow não
-está aqui.
+Aqui está o ETL na fase das Tarefas Agendadas do Windows. Os scripts `.ps1`
+rodavam a cada 5 minutos, a cada hora e uma vez por dia. Depois eu migrei a
+orquestração para o Airflow num servidor Linux, com cadências de 5 min, 30 min
+e diária às 10:10. A versão com Airflow não está neste repositório.
 
 A origem é um export de SAP que muda de formato sem avisar. Em dois meses ela
 trocou o cabeçalho técnico por português, removeu uma coluna, alternou entre
@@ -188,8 +187,8 @@ python -m pytest tests/ -v                        # testes
 
 ### O que roda quando (fase das Tarefas Agendadas)
 
-Esta é a agenda da versão deste repositório. No Airflow, o faturamento passou
-a rodar a cada 30 minutos.
+Esta é a agenda da versão deste repositório. No Airflow o faturamento passou a
+rodar a cada 30 minutos.
 
 | Tarefa Agendada | Frequência | O que atualiza |
 |---|---|---|
