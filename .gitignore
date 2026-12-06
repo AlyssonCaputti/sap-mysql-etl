@@ -35,7 +35,7 @@ dados/faturamento_parquet/
 *.xlsx
 *.xlsm
 
-# Configuracao local do Claude Code
+# configuração local
 .claude/
 
 # NAO ignorar (o original tinha "*.txt", que engolia estes dois):
