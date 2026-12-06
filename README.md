@@ -253,17 +253,10 @@ tests/                   257 testes, sem banco e sem rede
 - `Base NFs.csv` real: nenhuma data ilegível hoje, janela
   02/01/2024 a 11/08/2026. A correção 1 não bloquearia a carga atual
 
-Carga conferida contra baseline tirada antes da troca:
-
-| Tabela | Antes | Depois |
-|---|---|---|
-| Faturamento | conferida | conferida |
-| Clientes | conferida | conferida |
-| Itens | conferida | conferida |
-| faturamento_full | conferida | conferida |
-
-Estrutura idêntica nas quatro, `mc` batendo com a fórmula em todas as linhas, sem
-nenhum NULL, e a view `ItensCompleto` respondendo.
+Antes da troca eu tirei uma baseline de `Faturamento`, `Clientes`, `Itens` e
+`faturamento_full` e conferi a carga nova contra ela. A estrutura ficou
+idêntica nas quatro. A `mc` bateu com a fórmula em todas as linhas, sem nenhum
+NULL. A view `ItensCompleto` seguiu respondendo.
 
 ## Pontos em aberto
 
