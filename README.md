@@ -5,7 +5,7 @@ Forecast.
 
 Aqui está o ETL na fase das Tarefas Agendadas do Windows. Os scripts `.ps1`
 rodavam a cada 5 minutos, a cada hora e uma vez por dia. Depois eu migrei a
-orquestração para o Airflow num servidor Linux, com cadências de 5 min, 30 min
+orquestração para o Airflow com Docker num servidor Linux, com cadências de 5 min, 30 min
 e diária às 10:10. A versão com Airflow não está neste repositório.
 
 A origem é um export de SAP que muda de formato sem avisar. Em dois meses ela
