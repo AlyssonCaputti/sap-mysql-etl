@@ -1,7 +1,13 @@
 # sap-mysql-etl
 
 ETL que sincroniza vendas do SAP para o MySQL que alimenta os dashboards e o
-Forecast. Roda em produção: de 5 em 5 minutos, de hora em hora e diariamente.
+Forecast.
+
+Este repositório mostra o ETL na fase em que ele rodava em Tarefas Agendadas
+do Windows, chamado pelos scripts `.ps1`: de 5 em 5 minutos, de hora em hora e
+diariamente. Depois a orquestração migrou para o Airflow, num servidor Linux,
+com cadências de 5 min, 30 min e diária às 10:10. Essa versão com Airflow não
+está aqui.
 
 A origem é um export de SAP que muda de formato sem avisar. Em dois meses ela
 trocou o cabeçalho técnico por português, removeu uma coluna, alternou entre
@@ -180,13 +186,17 @@ python -m pipelines.faturamento_horario --status  # relata sem escrever
 python -m pytest tests/ -v                        # testes
 ```
 
-### O que roda quando
+### O que roda quando (fase das Tarefas Agendadas)
+
+Esta é a agenda da versão deste repositório. No Airflow, o faturamento passou
+a rodar a cada 30 minutos.
 
 | Tarefa Agendada | Frequência | O que atualiza |
 |---|---|---|
 | `rodar_faturamento_horario.ps1` | 1 hora | `Faturamento` + `faturamento_full` |
 | `rodar_etl.ps1` | 1 dia | `Clientes`, `Itens`, `ItensExtra*` |
 | `rodar_sku_custo.ps1` | 5 min | `SkuCustoCd` |
+| `rodar_resumo_diario.ps1` | 1 dia, às 11h | nenhuma tabela: manda o resumo das últimas 24h por e-mail |
 
 O faturamento não está no diário de propósito: se as duas cargas rodassem,
 disputariam a mesma tabela. O `upload.py` pula a pasta `Faturamento`
